@@ -74,7 +74,7 @@ var $plugins =
 {"name":"Cbn_BattleExchangeTeamEffects","status":true,"description":"Extension de BattleExchange: declenche une competence SRPG lors d'un echange d'acteur (equipe cible uniquement).","parameters":{"targetTeamId":"5","actorSkillMetaKey":"battleExchangeSkillId"}},
 {"name":"Cbn_BattleExchangeForceTarget","status":true,"description":"Force l'echange reserve BattleExchange sur un allie cible (via formule + evenement commun).","parameters":{}},
 {"name":"Cbn_SRPG_RescueCellTarget","status":true,"description":"SRPG: competence \"Sauvetage\" (cible allie puis case vide)","parameters":{"rescueMetaKey":"cbnRescueCell"}},
-{"name":"Cbn_State97RandomExchange","status":true,"description":"SRPG: quand l'etat 97 expire en fin de tour, lance un echange reserve aleatoire.","parameters":{"triggerStateId":"97"}},
+{"name":"Cbn_State97RandomExchange","status":true,"description":"SRPG: quand l'etat 97 expire en fin de tour, lance un echange reserve aleatoire.","parameters":{"triggerStateId":"97","triggerTiming":"actionEnd"}},
 {"name":"Cbn_SRPG_StatusShowReserve","status":true,"description":"[v1.0] SRPG: affiche aussi les acteurs en reserve dans les scenes de statut/menu.","parameters":{}},
 {"name":"Cbn_FlatStatBuffs","status":true,"description":"[v1.1] Bonus de stats plats via States avec stack du meme state.","parameters":{}},
 {"name":"Cbn_SRPG_StatusFlatBonusPreview","status":true,"description":"[v1.0] SRPG: affiche les bonus flat (+X) en vert dans la preview statut en combat.","parameters":{}},

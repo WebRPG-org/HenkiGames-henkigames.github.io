@@ -46,7 +46,7 @@
  * Notes:
  * - Les parametres "Correspondances type -> icone" servent de base initiale.
  * - Les choix faits dans le gestionnaire passent en priorite.
- * - Fichier global utilise: data/CbnTypeIcons.json
+ * - Fichier global utilise: data/CbnTypeIcons.json (disque NW.js, ou chargement HTTP en navigateur)
  *
  * API script exposee:
  * - CbnTypeIcons.getElementTypes()
@@ -216,6 +216,23 @@
                 if (fs.existsSync(filePath)) {
                     const raw = fs.readFileSync(filePath, { encoding: "utf8" });
                     table = JSON.parse(raw || "{}");
+                }
+            } catch (_e) {
+                table = null;
+            }
+        }
+
+        // Navigateur / déploiement web : le fichier data/ doit être chargé en HTTP
+        // (sans ceci, seul localStorage — vide pour un nouveau joueur — est utilisé).
+        if (!table) {
+            try {
+                const xhr = new XMLHttpRequest();
+                const version = window.GAME_VERSION ? `?v=${encodeURIComponent(window.GAME_VERSION)}` : "";
+                xhr.open("GET", "data/" + GLOBAL_DATA_FILE + version, false);
+                xhr.overrideMimeType("application/json");
+                xhr.send();
+                if (xhr.status >= 200 && xhr.status < 400 && xhr.responseText) {
+                    table = JSON.parse(xhr.responseText);
                 }
             } catch (_e) {
                 table = null;

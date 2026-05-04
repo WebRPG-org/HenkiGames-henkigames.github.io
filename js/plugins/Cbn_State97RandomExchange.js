@@ -54,6 +54,12 @@
         return $gameTemp._cbnState97ExchangeReadyQueue;
     }
 
+    function clearQueues() {
+        if (!$gameTemp) return;
+        $gameTemp._cbnState97ExchangeQueue = [];
+        $gameTemp._cbnState97ExchangeReadyQueue = [];
+    }
+
     function enqueueActor(actorId) {
         const id = Number(actorId || 0);
         if (id <= 0) return;
@@ -178,6 +184,14 @@
         }
         flushReadyQueue();
     };
+
+    if (Game_System.prototype.startSRPG) {
+        const _Game_System_startSRPG = Game_System.prototype.startSRPG;
+        Game_System.prototype.startSRPG = function() {
+            clearQueues();
+            _Game_System_startSRPG.call(this);
+        };
+    }
 
     const _Game_Map_update = Game_Map.prototype.update;
     Game_Map.prototype.update = function(sceneActive) {
